@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أم علي | حِرفة</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Reem+Kufi:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .profile-hero {
+            background: linear-gradient(135deg, #1E4D2B, #6E1E3E);
+            border-radius: 28px;
+            padding: 30px;
+            color: #fff;
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            margin: 20px 0;
+            flex-wrap: wrap
+        }
+
+        .profile-hero img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #fff
+        }
+
+        .profile-hero h1 {
+            color: #fff
+        }
+
+        .profile-hero p {
+            color: #F0EAD8
+        }
+
+        .benefit {
+            background: #FFF7ED;
+            border: 1px solid #FDBA74;
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            color: #7C2D12;
+            margin-top: 8px;
+            line-height: 1.7
+        }
+
+        .benefit b {
+            color: #A61B1B
+        }
+
+        .social-box {
+            background: #fff;
+            border: 1px solid #E8DCC8;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .social-links a {
+            padding: 11px 16px;
+            border-radius: 12px;
+            color: #fff;
+            font-weight: 800
+        }
+
+        .insta {
+            background: #bc1888
+        }
+
+        .face {
+            background: #1877F2
+        }
+
+        .twitter {
+            background: #000
+        }
+
+        .whats {
+            background: #25D366
+        }
+
+        .contact-line {
+            background: #FDF8F0;
+            border: 1px dashed #A61B1B;
+            padding: 14px;
+            border-radius: 14px;
+            margin-top: 14px;
+            font-weight: 800;
+            color: #2B2B1E
+        }
+
+        .section-title {
+            font-size: 26px;
+            margin: 30px 0 14px
+        }
+
+        .best-badge {
+            background: #A61B1B;
+            color: #fff;
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 999px
+        }
+
+        .honey-info {
+            background: #fff;
+            border: 1px solid #E8DCC8;
+            border-radius: 20px;
+            padding: 22px;
+            margin: 20px 0
+        }
+
+        .honey-info h3 {
+            color: #4A4A2A;
+            margin: 16px 0 6px
+        }
+
+        .honey-info p {
+            color: #6B6B55;
+            font-size: 14px
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container nav">
+            <a class="logo" href="index.html">حِرفة🧵<small>HERFA • غزة</small></a>
+            <a href="index.html">← رجوع للرئيسية</a>
+            <button class="cart-btn" onclick="toggleCart()">🛒 السلة <b id="cartCount">0</b></button>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- بروفايل أم علي -->
+        <section class="profile-hero">
+            <img src="assets/images/honey-sidr.jpg">
+            <div>
+                <h1>أم علي</h1>
+                <p>عسل طبيعي 100% من منحل عيلتها في رفح، 6 أنواع عسل، بدون أي إضافات أو سكر.</p>
+                <p>⭐ 4.9 • 80 طلب • 📍 رفح • ✅ عسل مضمون ومفحوص</p>
+            </div>
+        </section>
+
+        <!-- الأكثر مبيعاً -->
+        <h2 class="section-title">🔥 الأكثر مبيعاً <span class="best-badge">الأكثر طلباً</span></h2>
+        <div class="grid grid-4" id="bestGrid"></div>
+
+        <!-- كل الأنواع -->
+        <h2 class="section-title">🍯 كل أنواع العسل الطبيعي</h2>
+        <div class="grid grid-4" id="allGrid"></div>
+
+        <!-- نبذة عن كل نوع وفوائده -->
+        <section class="honey-info">
+            <h2>🍯 تعرّفي على أنواع العسل وفوائد كل نوع</h2>
+
+            <h3>1. عسل سدر - 150₪ / نص كيلو</h3>
+            <p><b>نبذة:</b> أفخم أنواع العسل، لونه غامق وتقيل، من شجرة السدر الجبلية.</p>
+            <p><b>فوائده:</b> بقوّي المناعة، مفيد للكحة والصدر، بيعطي طاقة، ومفيد للمعدة والقولون.</p>
+
+            <h3>2. عسل زهر البرتقال - 85₪</h3>
+            <p><b>نبذة:</b> عسل فاتح دهبي، ريحته زهر برتقال، طعمه خفيف وحلو.</p>
+            <p><b>فوائده:</b> بهدّي الأعصاب وبساعد على النوم، مفيد للزكام، وزاكي مع الشاي والحليب.</p>
+
+            <h3>3. عسل زهور برية - 75₪</h3>
+            <p><b>نبذة:</b> من زهور الجبل البرية المتنوعة، لونه كهرماني.</p>
+            <p><b>فوائده:</b> فيتامينات طبيعية، بقوّي الجسم، مفيد للأطفال، وبديل صحي للسكر.</p>
+
+            <h3>4. عسل زعتر جبلي - 110₪</h3>
+            <p><b>نبذة:</b> لونه بني محمر، طعمه قوي، من زعتر الجبل.</p>
+            <p><b>فوائده:</b> الأقوى للكحة والبلغم والتهاب الحلق، مطهّر طبيعي، ومفيد للمناعة بالشتا.</p>
+
+            <h3>5. قرص عسل طبيعي - 120₪</h3>
+            <p><b>نبذة:</b> قرص كامل بشمعه، بتاكليه زي ما هو، من الخلية مباشرة.</p>
+            <p><b>فوائده:</b> شمعه مفيد للثة والأسنان، وعسله طبيعي 100%، وشكله بجنن كهدية.</p>
+
+            <h3>6. عسل أبيض كريمي - 95₪</h3>
+            <p><b>نبذة:</b> عسل أبيض ناعم زي الكريمة، خفيف على المعدة.</p>
+            <p><b>فوائده:</b> مناسب للأطفال، للي معدتهم حساسة، وزاكي مع الخبز والزبدة على الفطور.</p>
+        </section>
+
+        <!-- تواصل -->
+        <section class="social-box">
+            <h2>تابعي أم علي</h2>
+            <div class="social-links">
+                <a class="insta" href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i>
+                    انستجرام</a>
+                <a class="face" href="https://facebook.com" target="_blank"><i class="fa-brands fa-facebook"></i>
+                    فيسبوك</a>
+                <a class="twitter" href="https://x.com" target="_blank"><i class="fa-brands fa-x-twitter"></i> تويتر</a>
+                <a class="whats" href="https://wa.me/972599333444" target="_blank"><i class="fa-brands fa-whatsapp"></i>
+                    واتساب</a>
+            </div>
+            <div class="contact-line">
+                📞 تواصلي معنا: 0599 333 444<br>
+                💬 واتساب: <a href="https://wa.me/972599333444" style="color:#25D366">اضغطي هون</a> • 🕒 9 صباحاً - 9
+                مساءً
+            </div>
+        </section>
+
+        <!-- خريطة التوصيل -->
+        <div style="background:#fff;border-radius:20px;padding:20px;margin:20px 0;color:#2B2B1E">
+            <h3 style="color:#4A4A2A;margin-bottom:6px">🗺️ خريطة التوصيل</h3>
+            <div
+                style="background:linear-gradient(135deg,#E8F5E9,#FFF3E0);border:2px dashed #A61B1B;border-radius:16px;padding:18px;text-align:center">
+                <div style="font-size:42px">📍</div>
+                <p style="font-weight:900;font-size:18px;color:#4A4A2A">يوجد لدينا خدمة توصيل لجميع أنحاء القطاع 🚚</p>
+                <p style="color:#6B6B55;font-size:14px">غزة • الشجاعية • جباليا • دير البلح • خانيونس • رفح</p>
+                <iframe src="https://www.google.com/maps?q=Gaza+Strip&output=embed" width="100%" height="220"
+                    style="border:0;border-radius:14px;margin-top:16px" loading="lazy"></iframe>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- السلة -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-head">
+            <h3>🛒 سلتك</h3><button onclick="toggleCart()">✕</button>
+        </div>
+        <div id="cartItems"></div>
+        <div class="cart-foot">
+            <p>المجموع: <b id="cartTotal">0₪</b></p><button class="btn-main full" onclick="checkout()">أتممي
+                الطلب</button>
+        </div>
+    </div>
+
+    <script>
+        const myProducts = [
+            { id: 301, name: "عسل سدر - نص كيلو", price: 150, img: "assets/images/honey-sidr.jpg", sales: 40, best: true, desc: "أفخم أنواع العسل", benefit: "بقوّي المناعة، مفيد للكحة والصدر والمعدة" },
+            { id: 302, name: "عسل زهر البرتقال", price: 85, img: "assets/images/honey-citrus.jpg", sales: 55, best: false, desc: "عسل فاتح برائحة الزهر", benefit: "بهدّي الأعصاب وبساعد على النوم" },
+            { id: 303, name: "عسل زهور برية", price: 75, img: "assets/images/honey-wild.jpg", sales: 48, best: false, desc: "من زهور الجبل", benefit: "فيتامينات طبيعية وبديل صحي للسكر" },
+            { id: 304, name: "عسل زعتر جبلي", price: 110, img: "assets/images/honey-thyme.jpg", sales: 35, best: true, desc: "للكحة والمناعة", benefit: "الأقوى للكحة والبلغم والتهاب الحلق" },
+            { id: 305, name: "قرص عسل طبيعي", price: 120, img: "assets/images/honeycomb.jpg", sales: 28, best: false, desc: "قرص كامل بشمعه", benefit: "شمعه مفيد للثة والأسنان" },
+            { id: 306, name: "عسل أبيض كريمي", price: 95, img: "assets/images/honey-white.jpg", sales: 30, best: false, desc: "ناعم للأطفال", benefit: "خفيف على المعدة ومناسب للأطفال" },
+            { id: 307, name: "عسل سدر - كيلو", price: 280, img: "assets/images/honey-sidr.jpg", sales: 22, best: false, desc: "عسل سدر كيلو كامل", benefit: "بقوّي المناعة والطاقة" },
+        ];
+        let cart = [];
+        function cardHTML(p) { return `<div class="product-card"><img src="${p.img}"><div class="info"><span class="cat">عسل • أم علي</span><h3>${p.name}</h3><p style="font-size:13px;color:#888">${p.desc} • 🔥 بيع ${p.sales}</p><div class="benefit">💛 <b>فائدته:</b> ${p.benefit}</div><div class="price-row"><span class="price">${p.price}₪</span><button class="add-btn" onclick="addToCart(${p.id})"><i class="fa-solid fa-cart-plus"></i> أضيفي</button></div></div></div>` }
+        function render() { document.getElementById('bestGrid').innerHTML = myProducts.filter(p => p.best).map(cardHTML).join(''); document.getElementById('allGrid').innerHTML = myProducts.map(cardHTML).join('') }
+        function addToCart(id) { const it = cart.find(i => i.id === id); if (it) it.qty++; else { const p = myProducts.find(x => x.id === id); cart.push({ ...p, qty: 1 }) } updateCart(); document.getElementById('cartDrawer').classList.add('open') }
+        function updateCart() { document.getElementById('cartCount').textContent = cart.reduce((s, i) => s + i.qty, 0); document.getElementById('cartItems').innerHTML = cart.length ? cart.map(i => `<div class="cart-item"><img src="${i.img}"><b>${i.name}<br><small>${i.price}₪</small></b><span>× ${i.qty}</span></div>`).join('') : '<p style="text-align:center;padding:30px">سلتك فاضية</p>'; document.getElementById('cartTotal').textContent = cart.reduce((s, i) => s + i.price * i.qty, 0) + '₪' }
+        function toggleCart() { document.getElementById('cartDrawer').classList.toggle('open') }
+        function checkout() { if (!cart.length) { alert('سلتك فاضية'); return } alert('تم استلام طلبك من أم علي! 🎉'); cart = []; updateCart(); toggleCart() }
+        render(); updateCart();
+    </script>
+</body>
+
+</html>

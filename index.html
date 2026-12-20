@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حِرفة - HERFA | شغل إيديها، رزق بيتها</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Reem+Kufi:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Reem+Kufi:wght@500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <div class="container nav">
+            <a href="index.html">
+                <img src="assets/images/logo.png" alt="حِرفة - HERFA"
+                    style="height:58px;width:58px;border-radius:50%;object-fit:cover;border:2px solid #A61B1B;background:#fff">
+            </a>
+            <nav class="links"><a href="#home">الرئيسية</a><a href="#shop">المتجر</a><a href="#artisans">الحرفيات</a><a
+                    href="#custom">اطلبي من هنا</a><a href="#about">قصتنا</a></nav>
+            <div class="actions"><button class="cart-btn" onclick="toggleCart()">🛒 السلة <b
+                        id="cartCount">0</b></button><button class="btn-main" onclick="scrollToShop()">تسوّقي
+                    الآن</button></div>
+        </div>
+    </header>
+    <main class="container" id="home">
+        <section class="hero">
+            <div class="hero-text">
+                <span class="badge">✦ من غزة، بأيدي نساء غزة</span>
+                <h1>شغل إيديها،<br><span>رزق بيتها.</span></h1>
+                <p>كل قطعة هون إلها قصة، ووراها ست تعبت عليها ببيتها عشان تعيل أولادها. لما تشتري من حِرفة، إنتي مش بس
+                    بتشتري منتج، إنتي بتسندي عيلة كاملة.</p>
+                <div class="hero-btns"><button class="btn-main big"
+                        onclick="document.getElementById('artisans').scrollIntoView({behavior:'smooth'})">تسوّقي من
+                        الحرفيات ←</button><button class="btn-ghost big"
+                        onclick="document.getElementById('custom').scrollIntoView({behavior:'smooth'})">اطلبي تصميم
+                        مخصص</button></div>
+                <div class="hero-stats">
+                    <div><b>5</b><span>حرفيات</span></div>
+                    <div><b>36</b><span>منتج يدوي</span></div>
+                    <div><b>4.9 ★</b><span>تقييم الزبائن</span></div>
+                </div>
+            </div>
+            <div class="hero-img"><img src="assets/images/hero.jpg" alt="تطريز فلسطيني">
+                <div class="float-card">🧵 <b>أم محمد</b><span>تطريز فلسطيني • غزة</span><small>⭐ 4.9 | +120 طلب</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>تسوّقي حسب النوع</h2>
+            <p class="sub">اختاري التصنيف، والمنتجات رح تتفلتر لحالها</p>
+            <div class="filters">
+                <a href="index.html" class="chip active">الكل</a>
+                <a href="artisan-um-mohammed.html" class="chip">🧵 تطريز - أم محمد</a>
+                <a href="artisan-um-ahmed.html" class="chip">🍲 أكل فلسطيني - أم أحمد</a>
+                <a href="artisan-um-ali.html" class="chip">🍯 عسل طبيعي - أم علي</a>
+                <a href="artisan-um-anas.html" class="chip">🧶 كروشيه - أم أنس</a>
+                <a href="artisan-um-sara.html" class="chip">🕯️ شموع وصابون - أم سارة</a>
+            </div>
+
+        </section>
+
+        <section id="shop" class="grid grid-4"></section>
+
+        <section id="artisans" class="section">
+            <h2>قابلِي الحرفيات</h2>
+            <p class="sub">اضغطي على أي بوكس لتدخلي على صفحتها الخاصة</p>
+            <div class="grid grid-3">
+                <div class="artisan-card" onclick="window.location.href='artisan-um-mohammed.html'"
+                    style="cursor:pointer"><img src="assets/images/tatreez1.jpg">
+                    <h3>أم محمد - غزة</h3>
+                    <p>تطريز فلسطيني أصيل</p><span>⭐ 4.9 • 120 طلب</span><button class="btn-ghost small">ادخلي على
+                        صفحتها ←</button>
+                </div>
+                <div class="artisan-card" onclick="window.location.href='artisan-um-ahmed.html'" style="cursor:pointer">
+                    <img src="assets/images/maftoul.jpg">
+                    <h3>أم أحمد - خانيونس</h3>
+                    <p>أكل فلسطيني على أصوله</p><span>⭐ 5.0 • 95 طلب</span><button class="btn-ghost small">ادخلي على
+                        صفحتها ←</button>
+                </div>
+                <div class="artisan-card" onclick="window.location.href='artisan-um-ali.html'" style="cursor:pointer">
+                    <img src="assets/images/honey-sidr.jpg">
+                    <h3>أم علي - رفح</h3>
+                    <p>عسل طبيعي 100%</p><span>⭐ 4.9 • 80 طلب</span><button class="btn-ghost small">ادخلي على صفحتها
+                        ←</button>
+                </div>
+                <div class="artisan-card" onclick="window.location.href='artisan-um-anas.html'" style="cursor:pointer">
+                    <img src="assets/images/crochet1.jpg">
+                    <h3>أم أنس - غزة</h3>
+                    <p>كروشيه شغل إيد</p><span>⭐ 4.8 • 70 طلب</span><button class="btn-ghost small">ادخلي على صفحتها
+                        ←</button>
+                </div>
+                <div class="artisan-card" onclick="window.location.href='artisan-um-sara.html'" style="cursor:pointer">
+                    <img src="assets/images/oud.jpg">
+                    <h3>أم سارة - دير البلح</h3>
+                    <p>شموع معطرة وصابون</p><span>⭐ 4.8 • 75 طلب</span><button class="btn-ghost small">ادخلي على صفحتها
+                        ←</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- اطلبي عمولة - نهائي مع نوع الطلب + اسم الحرفية + خريطة -->
+        <section id="custom" class="card custom-card">
+            <h2>اط لبي طلبك الخاص✂️</h2>
+            <p>بدك اسمك مطرز على شال؟ أو علبة هدية مخصصة؟ احكيلنا والحرفية رح تعملك إياه مخصوص إلك.</p>
+            <div class="form-grid">
+                <input id="customName" type="text" placeholder="اسمك">
+                <input id="customPhone" type="tel" placeholder="رقم جوالك">
+                <div><label style="color:#E8DCC8;font-weight:800;font-size:14px;display:block;margin-bottom:6px">نوع
+                        الطلب</label>
+                    <select id="customType">
+                        <option>🧵 تطريز</option>
+                        <option>🍲 أكل فلسطيني</option>
+                        <option>🍯 عسل طبيعي</option>
+                        <option>🧶 كروشيه</option>
+                        <option>🕯️ شموع وصابون</option>
+                        <option>🎁 علبة هدية مخصصة</option>
+                    </select>
+                </div>
+                <div><label style="color:#E8DCC8;font-weight:800;font-size:14px;display:block;margin-bottom:6px">اسم
+                        الحرفية</label>
+                    <div style="position:relative"><select id="customArtisan" onchange="showArtisanCheck()"
+                            style="padding-left:40px">
+                            <option value="">-- اختاري الحرفية --</option>
+                            <option value="أم محمد">🧵 أم محمد - تطريز</option>
+                            <option value="أم أحمد">🍲 أم أحمد - أكل فلسطيني</option>
+                            <option value="أم علي">🍯 أم علي - عسل طبيعي</option>
+                            <option value="أم أنس">🧶 أم أنس - كروشيه</option>
+                            <option value="أم سارة">🕯️ أم سارة - شموع</option>
+                        </select><span id="artisanCheck"
+                            style="display:none;position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:20px">✅</span>
+                    </div>
+                    <p id="artisanSelected"
+                        style="color:#FFD9E0;font-size:13px;font-weight:800;margin-top:6px;min-height:20px"></p>
+                </div>
+                <textarea id="customDesc" placeholder="اشرحي شو بدك بالزبط..."></textarea>
+                <button class="btn-main full" onclick="submitCustom()">أرسلي الطلب للحرفية</button>
+                <p id="customMsg" class="success hidden">تم إرسال طلبك بنجاح!</p>
+            </div>
+            <div style="background:#fff;border-radius:20px;padding:20px;margin-top:22px;color:#2B2B1E">
+                <h3 style="color:#4A4A2A;margin-bottom:6px">🗺️ خريطة التوصيل</h3>
+                <div
+                    style="background:linear-gradient(135deg,#E8F5E9,#FFF3E0);border:2px dashed #A61B1B;border-radius:16px;padding:18px;text-align:center">
+                    <div style="font-size:42px">📍</div>
+                    <p style="font-weight:900;font-size:18px;color:#4A4A2A">يوجد لدينا خدمة توصيل لجميع أنحاء القطاع 🚚
+                    </p>
+                    <p style="color:#6B6B55;font-size:14px">غزة • الشجاعية • جباليا • دير البلح • خانيونس • رفح</p>
+                    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px"><span
+                            style="background:#4A4A2A;color:#fff;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:800">📍
+                            غزة - 10₪</span><span
+                            style="background:#fff;border:1px solid #E8DCC8;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:800">📍
+                            خانيونس - 15₪</span><span
+                            style="background:#fff;border:1px solid #E8DCC8;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:800">📍
+                            رفح - 20₪</span><span
+                            style="background:#fff;border:1px solid #E8DCC8;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:800">📍
+                            دير البلح - 12₪</span><span
+                            style="background:#fff;border:1px solid #E8DCC8;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:800">📍
+                            جباليا - 12₪</span></div>
+                    <iframe src="https://www.google.com/maps?q=Gaza+Strip&output=embed" width="100%" height="220"
+                        style="border:0;border-radius:14px;margin-top:16px" loading="lazy"></iframe>
+                    <p style="font-size:12px;color:#999;margin-top:8px">التوصيل خلال 24 - 48 ساعة • الدفع عند الاستلام
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="card about">
+            <h2>قصتنا</h2>
+            <p>حِرفة بدأت من فكرة بسيطة: كتير ستات بغزة عندهم موهبة رهيبة، بس ما عندهم مكان يبيعوا فيه. إحنا عملنا هاد
+                المكان. من غير عمولة عالية، ومن غير وسيط، المصاري بتروح مباشرة للحرفية.</p>
+            <p><b>رسالتنا:</b> كل بيت فيه حِرفة، وكل حِرفة بتستاهل توصل لكل بيت.</p>
+        </section>
+        <footer>© 2026 حِرفة - HERFA | صُنع بحب في غزة 🧵</footer>
+    </main>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-head">
+            <h3>🛒 سلتك</h3><button onclick="toggleCart()">✕</button>
+        </div>
+        <div id="cartItems"></div>
+        <div class="cart-foot">
+            <div class="delivery"><label>مدينة التوصيل:</label><select id="citySelect" onchange="updateCart()">
+                    <option value="10">غزة - 10₪</option>
+                    <option value="15">خانيونس - 15₪</option>
+                    <option value="20">رفح - 20₪</option>
+                    <option value="12">دير البلح - 12₪</option>
+                </select></div>
+            <p>المجموع: <b id="cartTotal">0₪</b></p>
+            <p>التوصيل: <b id="deliveryCost">10₪</b></p>
+            <p class="total-big">الإجمالي: <b id="grandTotal">0₪</b></p><button class="btn-main full"
+                onclick="checkout()">أتممي الطلب عبر واتساب</button>
+        </div>
+    </div>
+    <script src="assets/js/script.js"></script>
+    <script>
+
+
+    </script>
+</body>
+
+</html>

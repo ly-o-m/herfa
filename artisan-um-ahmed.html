@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أم أحمد | حِرفة</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Reem+Kufi:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .profile-hero {
+            background: linear-gradient(135deg, #1E4D2B, #6E1E3E);
+            border-radius: 28px;
+            padding: 30px;
+            color: #fff;
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            margin: 20px 0;
+            flex-wrap: wrap
+        }
+
+        .profile-hero img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #fff
+        }
+
+        .profile-hero h1 {
+            color: #fff
+        }
+
+        .profile-hero p {
+            color: #F0EAD8
+        }
+
+        .social-box {
+            background: #fff;
+            border: 1px solid #E8DCC8;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .social-links a {
+            padding: 11px 16px;
+            border-radius: 12px;
+            color: #fff;
+            font-weight: 800
+        }
+
+        .insta {
+            background: #bc1888
+        }
+
+        .face {
+            background: #1877F2
+        }
+
+        .twitter {
+            background: #000
+        }
+
+        .whats {
+            background: #25D366
+        }
+
+        .contact-line {
+            background: #FDF8F0;
+            border: 1px dashed #A61B1B;
+            padding: 14px;
+            border-radius: 14px;
+            margin-top: 14px;
+            font-weight: 800;
+            color: #2B2B1E
+        }
+
+        .section-title {
+            font-size: 26px;
+            margin: 30px 0 14px
+        }
+
+        .best-badge {
+            background: #A61B1B;
+            color: #fff;
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 999px
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container nav"><a class="logo" href="index.html">حِرفة🧵<small>HERFA • غزة</small></a><a
+                href="index.html">← رجوع للرئيسية</a><button class="cart-btn" onclick="toggleCart()">🛒 السلة <b
+                    id="cartCount">0</b></button></div>
+    </header>
+    <main class="container">
+        <section class="profile-hero"><img src="assets/images/maftoul.jpg">
+            <div>
+                <h1>أم أحمد</h1>
+                <p>أكل بيتي على أصوله، مفتول ومحاشي وملوخية، زي أكل ستي بالزبط.</p>
+                <p>⭐ 5.0 • 95 طلب • 📍 خانيونس • ✅ متاحة لطلبات المناسبات</p>
+            </div>
+        </section>
+        <h2 class="section-title">🔥 الأكثر مبيعاً <span class="best-badge">الأكثر طلباً</span></h2>
+        <div class="grid grid-4" id="bestGrid"></div>
+        <h2 class="section-title">🍲 كل أكلات أم أحمد</h2>
+        <div class="grid grid-4" id="allGrid"></div>
+        <section class="social-box">
+            <h2>تابعي أم أحمد</h2>
+            <div class="social-links"><a class="insta" href="https://instagram.com" target="_blank"><i
+                        class="fa-brands fa-instagram"></i> انستجرام</a><a class="face" href="https://facebook.com"
+                    target="_blank"><i class="fa-brands fa-facebook"></i> فيسبوك</a><a class="twitter"
+                    href="https://x.com" target="_blank"><i class="fa-brands fa-x-twitter"></i> تويتر</a><a
+                    class="whats" href="https://wa.me/972599111222" target="_blank"><i
+                        class="fa-brands fa-whatsapp"></i> واتساب</a></div>
+            <div class="contact-line">📞 تواصلي معنا: 0599 111 222<br>💬 واتساب: <a href="https://wa.me/972599111222"
+                    style="color:#25D366">اضغطي هون</a> • 🕒 9 صباحاً - 9 مساءً</div>
+        </section>
+    </main>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-head">
+            <h3>🛒 سلتك</h3><button onclick="toggleCart()">✕</button>
+        </div>
+        <div id="cartItems"></div>
+        <div class="cart-foot">
+            <p>المجموع: <b id="cartTotal">0₪</b></p><button class="btn-main full" onclick="checkout()">أتممي
+                الطلب</button>
+        </div>
+    </div>
+    <script>
+        const myProducts = [
+            { id: 201, name: "مفتول بيتي - كيلو", price: 35, img: "assets/images/maftoul.jpg", sales: 95, best: true, desc: "مفتول على أصوله" },
+            { id: 202, name: "محاشي مشكلة", price: 45, img: "assets/images/mahashi.jpg", sales: 80, best: true, desc: "كوسا وباذنجان" },
+            { id: 203, name: "ملوخية بيتي", price: 25, img: "assets/images/molokhia.jpg", sales: 70, best: true, desc: "ملوخية طازة" },
+            { id: 204, name: "مسخن - صينية", price: 65, img: "assets/images/musakhan.jpg", sales: 88, best: true, desc: "مسخن بزيت وسماق" },
+            { id: 205, name: "مقلوبة - صينية", price: 55, img: "assets/images/maqluba.jpg", sales: 75, best: true, desc: "مقلوبة باذنجان" },
+            { id: 206, name: "فلافل + حمص", price: 20, img: "assets/images/falafel.jpg", sales: 120, best: true, desc: "فلافل مقرمشة" },
+            { id: 207, name: "كنافة نابلسية", price: 30, img: "assets/images/knafeh.jpg", sales: 95, best: true, desc: "كنافة بجبنة" },
+            { id: 208, name: "ورق دوالي", price: 40, img: "assets/images/dawali.jpg", sales: 60, best: false, desc: "ورق دوالي وليمون" },
+            { id: 209, name: "حمص بطحينة", price: 18, img: "assets/images/hummus.jpg", sales: 70, best: false, desc: "حمص بيتي ناعم" },
+            { id: 210, name: "زعتر بلدي + زيت", price: 40, img: "assets/images/zaatar.jpg", sales: 55, best: false, desc: "زعتر بلدي" },
+        ];
+        let cart = [];
+        function cardHTML(p) { return `<div class="product-card"><img src="${p.img}"><div class="info"><span class="cat">أكل بيتي • أم أحمد</span><h3>${p.name}</h3><p style="font-size:13px;color:#888">${p.desc} • 🔥 بيع ${p.sales}</p><div class="price-row"><span class="price">${p.price}₪</span><button class="add-btn" onclick="addToCart(${p.id})"><i class="fa-solid fa-cart-plus"></i> أضيفي</button></div></div></div>` }
+        function render() { document.getElementById('bestGrid').innerHTML = myProducts.filter(p => p.best).map(cardHTML).join(''); document.getElementById('allGrid').innerHTML = myProducts.map(cardHTML).join('') }
+        function addToCart(id) { const it = cart.find(i => i.id === id); if (it) it.qty++; else { const p = myProducts.find(x => x.id === id); cart.push({ ...p, qty: 1 }) } updateCart(); document.getElementById('cartDrawer').classList.add('open') }
+        function updateCart() { document.getElementById('cartCount').textContent = cart.reduce((s, i) => s + i.qty, 0); document.getElementById('cartItems').innerHTML = cart.length ? cart.map(i => `<div class="cart-item"><img src="${i.img}"><b>${i.name}<br><small>${i.price}₪</small></b><span>× ${i.qty}</span></div>`).join('') : '<p style="text-align:center;padding:30px">سلتك فاضية</p>'; document.getElementById('cartTotal').textContent = cart.reduce((s, i) => s + i.price * i.qty, 0) + '₪' }
+        function toggleCart() { document.getElementById('cartDrawer').classList.toggle('open') }
+        function checkout() { if (!cart.length) { alert('سلتك فاضية'); return } alert('تم استلام طلبك من أم أحمد! 🎉'); cart = []; updateCart(); toggleCart() }
+        render(); updateCart();
+    </script>
+</body>
+
+</html>
